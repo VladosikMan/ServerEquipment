@@ -3,15 +3,17 @@
   "version": "1.0.0",
   "description": "Data base store eqiupment and details ",
   "main": "index.js",
-   "type": "module",
+  "type": "module",
   "scripts": {
-    "start": "node server/server.js",
+    "start": "nodemon server/server.js",
+   
     "test": "echo \"Error: no test specified\" && exit 1"
   },
   "author": "VladGad",
   "license": "ISC",
   "dependencies": {
     "express": "^5.1.0",
+    "nodemon": "^3.1.10",
     "pg": "^8.16.3"
   }
 }

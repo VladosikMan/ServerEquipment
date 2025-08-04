@@ -14,3 +14,12 @@
 2025/08/04 11:37:09 [error] 14188#4036: *7 connect() failed (10061: No connection could be made because the target machine actively refused it) while connecting to upstream, client: 127.0.0.1, server: localhost, request: "GET /favicon.ico HTTP/1.1", upstream: "http://127.0.0.1:8080/favicon.ico", host: "localhost", referrer: "http://localhost/test1.jpg"
 2025/08/04 11:37:12 [error] 14188#4036: *9 connect() failed (10061: No connection could be made because the target machine actively refused it) while connecting to upstream, client: 127.0.0.1, server: localhost, request: "GET /favicon.ico HTTP/1.1", upstream: "http://[::1]:8080/favicon.ico", host: "localhost", referrer: "http://localhost/test.jpg"
 2025/08/04 11:37:12 [error] 14188#4036: *9 no live upstreams while connecting to upstream, client: 127.0.0.1, server: localhost, request: "GET /favicon.ico HTTP/1.1", upstream: "http://localhost/favicon.ico", host: "localhost", referrer: "http://localhost/test.jpg"
+2025/08/04 11:39:36 [warn] 13388#10268: conflicting server name "localhost" on 0.0.0.0:80, ignored
+2025/08/04 11:39:36 [notice] 13388#10268: signal process started
+2025/08/04 11:40:21 [warn] 12732#8476: conflicting server name "localhost" on 0.0.0.0:80, ignored
+2025/08/04 11:40:21 [warn] 11496#8804: conflicting server name "localhost" on 0.0.0.0:80, ignored
+2025/08/04 11:40:21 [warn] 14388#6084: conflicting server name "localhost" on 0.0.0.0:80, ignored
+2025/08/04 11:40:32 [error] 14388#5892: *1 connect() failed (10061: No connection could be made because the target machine actively refused it) while connecting to upstream, client: 127.0.0.1, server: localhost, request: "GET / HTTP/1.1", upstream: "http://[::1]:8080/", host: "localhost"
+2025/08/04 11:40:35 [error] 14388#5892: *1 connect() failed (10061: No connection could be made because the target machine actively refused it) while connecting to upstream, client: 127.0.0.1, server: localhost, request: "GET / HTTP/1.1", upstream: "http://127.0.0.1:8080/", host: "localhost"
+2025/08/04 11:40:35 [error] 14388#5892: *1 no live upstreams while connecting to upstream, client: 127.0.0.1, server: localhost, request: "GET /favicon.ico HTTP/1.1", upstream: "http://localhost/favicon.ico", host: "localhost", referrer: "http://localhost/"
+2025/08/04 11:40:41 [error] 14388#5892: *1 no live upstreams while connecting to upstream, client: 127.0.0.1, server: localhost, request: "GET /favicon.ico HTTP/1.1", upstream: "http://localhost/favicon.ico", host: "localhost", referrer: "http://localhost/test.jpg"

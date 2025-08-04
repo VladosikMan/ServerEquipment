@@ -29,5 +29,11 @@ _ReSharper*/
 .vs/
 #Nuget packages folder
 packages/
-quip_server/node_modules/*
+quip_server/node_modules/
 serverNode/node_modules/
+node_modules
+nginx\logs\
+package-lock.json
+nginx/logs/access.log
+nginx/logs/nginx.pid
+nginx/logs/error.log

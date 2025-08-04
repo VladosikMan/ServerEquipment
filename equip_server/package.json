@@ -3,13 +3,15 @@
   "version": "1.0.0",
   "description": "Data base store eqiupment and details ",
   "main": "index.js",
+   "type": "module",
   "scripts": {
-    "snptart": "node server/server.js",
+    "start": "node server/server.js",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
   "author": "VladGad",
   "license": "ISC",
   "dependencies": {
-    "express": "^5.1.0"
+    "express": "^5.1.0",
+    "pg": "^8.16.3"
   }
 }

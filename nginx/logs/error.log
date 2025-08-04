@@ -1,0 +1,1 @@
+2025/08/03 18:13:38 [error] 4976#13356: *1 CreateFile() "C:\soft\nginx-1.29.0\nginx-1.29.0/html/favicon.ico" failed (2: The system cannot find the file specified), client: 127.0.0.1, server: localhost, request: "GET /favicon.ico HTTP/1.1", host: "localhost", referrer: "http://localhost/"

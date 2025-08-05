@@ -1,36 +1,9 @@
-import pg from "pg";
-import {
-    Store
-} from "./data/Store.js";
-const config = {
-    host: 'localhost',
-    // Do not hard code your username and password.
-    // Consider using Node environment variables.
-    user: 'postgres',
-    password: '12345678',
-    database: 'equipment_database',
-    port: 5432
-};
-
-
-var client = null;
-// init database
-export function initDB() {
-    client = new pg.Client(config);
-    console.log("init");
-    client.connect((err) => {
-        if (err) throw err;
-        else {
-            console.log("Connect client");
-        }
-    });
-}
 
 //пишем функции CRUD для всех таблиц
 //для таблицы Store
 // добавить место хранения
 
-export function addStore(store) {
+export function addStore(store, client) {
     return new Promise((resolve, reject) => {
         // 0 - всё норм
         // -6 - ошибка
@@ -58,7 +31,7 @@ export function addStore(store) {
 
 //удалить место хранения по id
 
-export function deleteStoreById(storeId) {
+export function deleteStoreById(storeId, client) {
     return new Promise((resolve, reject) => {
         const query = `
           DELETE FROM stores
@@ -86,7 +59,7 @@ export function deleteStoreById(storeId) {
 
 //удалить место хранения по name
 
-export function deleteStoreByName(name) {
+export function deleteStoreByName(name, client) {
     return new Promise((resolve, reject) => {
         const query = `
           DELETE FROM stores
@@ -114,7 +87,7 @@ export function deleteStoreByName(name) {
 
 
 // Функция для обновления записи в таблице stores по ID
-export function updateStoreById(storeId, updateData) {
+export function updateStoreById(storeId, updateData, client) {
     return new Promise((resolve, reject) => {
         const setClauses = [];
         const values = [];
@@ -164,7 +137,7 @@ export function updateStoreById(storeId, updateData) {
 }
 
 // Функция для получения записи из таблицы stores по ID
-export function getStoreById(storeId) {
+export function getStoreById(storeId, client) {
   return new Promise((resolve, reject) => {
     const query = `
           SELECT id, name, qr, type, address

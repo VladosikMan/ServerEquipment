@@ -1,5 +1,5 @@
 import express from "express";
-import * as db from "./dbHelper.js";
+import * as db from "../server/db/dbHelper.js";
 import {
     Store
 } from "./data/Store.js";
@@ -25,7 +25,7 @@ app.get("/contact", function(_, response) {
 app.get("/test", function(_, response) {
 
     response.send("<h1>Контакты</h1>");
-    const newStore = new Store('Основной склад №1', 'QR-8A7F3B', 1, 'ул. Логистическая, 15');
+    const newStore = new Store('Основной склад 11', 'QR-811A7F3B', 1, 'ул. Логистическая, 15');
     db.addStore(newStore)
         .then((data) => {
             response.writeHead(200, {

@@ -4,11 +4,12 @@ import {
 } from "./models/Store.js";
 import { User } from "./models/User.js";
 import  storeRoute from './routes/storeRoute.js'
-
+import userStore from './routes/userRoute.js'
 
 const app = express();
 app.use(express.json()); // Для парсинга JSON
-app.use('/api/store', storeRoute)
+app.use('/api/store', storeRoute);
+app.use('/api/user',  userStore);
 
 
 app.get("/about", function(_, response) {
@@ -19,85 +20,6 @@ app.get("/contact", function(_, response) {
 
     response.send("<h1>Контакты</h1>");
 });
-
-// app.get("/createStore", function(_, response) {
-
-//     response.send("<h1>Контакты</h1>");
-//     const newStore = new Store('Основной склад 11', 'QR-811A7F3B', 1, 'ул. Логистическая, 15');
-//     db.addStore(newStore)
-//         .then((data) => {
-//             response.writeHead(200, {
-//                 "Content-Type": "text/plain"
-//             });
-//             response.end(data);
-//         })
-//         .catch((err) => {
-//             console.log(err);
-//         });
-// });
-
-// app.get("/deleteStoreById", function(_, response) {
-
-//     response.send("<h1>Удалялка</h1>");
-//     const id = 1;
-//    db.deleteStoreById(id)
-//             .then((data) => {
-//               response.writeHead(200, { "Content-Type": "application/json" });
-//               response.end(data);
-//             })
-//             .catch((err) => {
-//               console.log(err);
-//             });
-// });
-
-// app.get("/deleteStoreByName", function(_, response) {
-
-//     response.send("<h1>Удалялка</h1>");
-//     const name = "Основной склад №1";
-//    db.deleteStoreByName(name)
-//             .then((data) => {
-//               response.writeHead(200, { "Content-Type": "application/json" });
-//               response.end(data);
-//             })
-//             .catch((err) => {
-//               console.log(err);
-//             });
-// });
-
-// app.get("/updateStore", function(_, response) {
-
-//     response.send("<h1>Обновлялка</h1>");
-//     const newStore = new Store('Основной склад №22', 'QR-8A7F113B', 1, 'ул. Логистическая, 15');
-//     db.updateStoreById(4, newStore)
-//         .then((data) => {
-//             response.writeHead(200, {
-//                 "Content-Type": "text/plain"
-//             });
-//             response.end(data);
-//         })
-//         .catch((err) => {
-//             console.log(err);
-//         });
-// });
-
-
-// app.get("/getStoreById", function(_, response) {
-
-//     response.send("<h1>Получалка</h1>");
-//     db.getStoreById(4)
-//         .then((data) => {
-//             console.log(data);
-//             response.writeHead(200, {
-//                 "Content-Type": "text/plain"
-//             });
-//             response.end(data);
-//         })
-//         .catch((err) => {
-//             console.log(err);
-//         });
-// });
-
-
 
 // // Создать пользователя
 // app.get("/createUser", function(request, response) {

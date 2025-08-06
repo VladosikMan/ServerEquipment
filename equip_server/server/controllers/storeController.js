@@ -1,5 +1,4 @@
 import * as db from "../db/dbHelper.js";
-import { Store } from "../models/Store.js";
 
 export const createStore = (req, res) => {
   try {

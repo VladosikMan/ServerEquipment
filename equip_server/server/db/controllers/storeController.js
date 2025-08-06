@@ -161,7 +161,6 @@ export function getAllStore(client) {
           FROM stores
         `;
 
-
     client
       .query(query, null)
       .then((result) => {

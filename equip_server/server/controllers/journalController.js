@@ -2,7 +2,7 @@ import * as db from "../db/dbHelper.js";
 
 export const createJournal = (req, res) => {
   try {
-     console.log("newJournal");
+    console.log("newJournal");
     const newJournal = req.body;
     console.log(newJournal);
     db.addJournal(newJournal)

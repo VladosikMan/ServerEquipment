@@ -192,19 +192,14 @@ export function getTagByName(tagName, client) {
 }
 
 // Получить все теги (с пагинацией)
-export function getAllTags(page = 1, limit = 10, client) {
+export function getAllTags(client) {
     return new Promise((resolve, reject) => {
-        const offset = (page - 1) * limit;
         const query = `
-            SELECT id, name, created_at
+            SELECT id, name
             FROM tags
             ORDER BY name ASC
-            LIMIT $1 OFFSET $2;
         `;
-        
-        const values = [limit, offset];
-        
-        client.query(query, values)
+        client.query(query)
             .then(result => {
                 resolve(result.rows);
             })

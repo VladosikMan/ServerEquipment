@@ -113,7 +113,6 @@ export function getAllDetails() {
   return detailsController.getAllDetails(client);
 }
 
-
 // Для таблицы Journal
 // Добавить запись в журнал
 export function addJournal(journal) {
@@ -140,4 +139,39 @@ export function getAllJournals() {
   return journalsController.getAllJournals(client);
 }
 
+// Для таблицы Tag
+// Добавить тег
+export function addTag(tag) {
+  return tagsController.addTag(tag, client);
+}
+
+// Удалить тег по id
+export function deleteTagById(tagId) {
+  return tagsController.deleteTagById(tagId, client);
+}
+
+// Удалить тег по name
+export function deleteTagByName(name) {
+  return tagsController.deleteTagByName(name, client);
+}
+
+// Обновить тег по ID
+export function updateTagById(tagId, updateData) {
+  return tagsController.updateTagById(tagId, updateData, client);
+}
+
+// Получить тег по ID
+export function getTagById(tagId) {
+  return tagsController.getTagById(tagId, client);
+}
+
+// Получить все теги
+export function getAllTags() {
+  return tagsController.getAllTags(client);
+}
+
+// Получить теги по ID детали
+export function getDetailsByTagName(detailId) {
+  return tagsController.getDetailsByTagName(detailId, client);
+}
 initDB();

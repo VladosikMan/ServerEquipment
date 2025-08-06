@@ -2,6 +2,11 @@ import pg from "pg";
 import { Store } from "../models/Store.js";
 import * as storeController from "./controllers/storeController.js";
 import * as userController from "./controllers/userController.js";
+import * as groupsController from "./controllers/groupsController.js";
+import * as journalController from "./controllers/journalController.js";
+import * as detailsController from "./controllers/detailsController.js";
+import * as tagsController from "./controllers/tagsController.js";
+
 const config = {
   host: "localhost",
   // Do not hard code your username and password.
@@ -75,6 +80,33 @@ export function getUserById(userId) {
 //функция для получения всех записей из таблицы
 export function getAllUsers() {
   return userController.getAllUsers(client);
+}
+
+//для таблицы Group
+// добавить место хранения
+export function addGroup(group) {
+  return groupsController.addGroup(group, client);
+}
+//удалить место хранения по id
+export function deleteGroupById(groupId) {
+  return groupsController.deleteGroupById(groupId, client);
+}
+//удалить место хранения по name
+export function deleteGroupByName(name) {
+  return groupsController.deleteGroupByName(name, client);
+}
+// Функция для обновления записи в таблице  по ID
+export function updateGroupById(groupId, updateData) {
+  return groupsController.updateGroupById(groupId, updateData, client);
+}
+// Функция для получения записи из таблицы  по ID
+export function getGroupById(groupId) {
+  return groupsController.getGroupById(groupId, client);
+}
+
+//функция для получения всех записей из таблицы
+export function getAllGroups() {
+  return groupsController.getAllGroups(client);
 }
 
 initDB();

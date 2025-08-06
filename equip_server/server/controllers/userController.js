@@ -88,7 +88,6 @@ export const getUserById = (req, res) => {
   }
 };
 
-
 export const getAllUsers = (req, res) => {
   try {
     db.getAllUsers()

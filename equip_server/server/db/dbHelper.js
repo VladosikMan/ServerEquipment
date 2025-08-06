@@ -82,31 +82,35 @@ export function getAllUsers() {
   return userController.getAllUsers(client);
 }
 
-//для таблицы Group
-// добавить место хранения
-export function addGroup(group) {
-  return groupsController.addGroup(group, client);
+// для таблицы Detail
+// добавить деталь
+export function addDetail(detail) {
+  return detailsController.addDetail(detail, client);
 }
-//удалить место хранения по id
-export function deleteGroupById(groupId) {
-  return groupsController.deleteGroupById(groupId, client);
+
+//удалить деталь по id
+export function deleteDetailById(detailId) {
+  return detailsController.deleteDetailById(detailId, client);
 }
-//удалить место хранения по name
-export function deleteGroupByName(name) {
-  return groupsController.deleteGroupByName(name, client);
+
+//удалить деталь по name
+export function deleteDetailByArticle(name) {
+  return detailsController.deleteDetailByArticle(name, client);
 }
-// Функция для обновления записи в таблице  по ID
-export function updateGroupById(groupId, updateData) {
-  return groupsController.updateGroupById(groupId, updateData, client);
+
+// Функция для обновления записи в таблице по ID
+export function updateDetailById(detailId, updateData) {
+  return detailsController.updateDetailById(detailId, updateData, client);
 }
-// Функция для получения записи из таблицы  по ID
-export function getGroupById(groupId) {
-  return groupsController.getGroupById(groupId, client);
+
+// Функция для получения записи из таблицы по ID
+export function getDetailById(detailId) {
+  return detailsController.getDetailById(detailId, client);
 }
 
 //функция для получения всех записей из таблицы
-export function getAllGroups() {
-  return groupsController.getAllGroups(client);
+export function getAllDetails() {
+  return detailsController.getAllDetails(client);
 }
 
 initDB();

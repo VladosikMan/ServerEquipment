@@ -3,7 +3,7 @@ import { Store } from "../models/Store.js";
 import * as storeController from "./controllers/storeController.js";
 import * as userController from "./controllers/userController.js";
 import * as groupsController from "./controllers/groupsController.js";
-import * as journalController from "./controllers/journalController.js";
+import * as journalsController from "./controllers/journalController.js";
 import * as detailsController from "./controllers/detailsController.js";
 import * as tagsController from "./controllers/tagsController.js";
 
@@ -111,6 +111,33 @@ export function getDetailById(detailId) {
 //функция для получения всех записей из таблицы
 export function getAllDetails() {
   return detailsController.getAllDetails(client);
+}
+
+
+// Для таблицы Journal
+// Добавить запись в журнал
+export function addJournal(journal) {
+  return journalsController.addJournal(journal, client);
+}
+
+// Удалить запись из журнала по id
+export function deleteJournalById(journalId) {
+  return journalsController.deleteJournalById(journalId, client);
+}
+
+// Обновить запись в журнале по ID
+export function updateJournalById(journalId, updateData) {
+  return journalsController.updateJournalById(journalId, updateData, client);
+}
+
+// Получить запись из журнала по ID
+export function getJournalById(journalId) {
+  return journalsController.getJournalById(journalId, client);
+}
+
+// Получить все записи журнала
+export function getAllJournals() {
+  return journalsController.getAllJournals(client);
 }
 
 initDB();

@@ -1,7 +1,8 @@
 // Добавить запись в журнал
-export function addJournalEntry(entry, client) {
+export function addJournal(entry, client) {
     return new Promise((resolve, reject) => {
         // Проверка обязательных полей
+        console.log("Кавабанга");
         if (!entry.user_id || !entry.detail_id || !entry.type_action) {
             return reject(new Error('user_id, detail_id и type_action обязательны'));
         }
@@ -31,7 +32,7 @@ export function addJournalEntry(entry, client) {
 }
 
 // Удалить запись журнала по ID
-export function deleteJournalEntryById(entryId, client) {
+export function deleteJournalById(entryId, client) {
     return new Promise((resolve, reject) => {
         const query = `
             DELETE FROM journal
@@ -60,7 +61,7 @@ export function deleteJournalEntryById(entryId, client) {
 }
 
 // Обновить запись журнала по ID
-export function updateJournalEntryById(entryId, updateData, client) {
+export function updateJournalById(entryId, updateData, client) {
     return new Promise((resolve, reject) => {
         const setClauses = [];
         const values = [];
@@ -109,7 +110,7 @@ export function updateJournalEntryById(entryId, updateData, client) {
 }
 
 // Получить запись журнала по ID
-export function getJournalEntryById(entryId, client) {
+export function getJournalById(entryId, client) {
     return new Promise((resolve, reject) => {
         const query = `
             SELECT 
@@ -139,7 +140,7 @@ export function getJournalEntryById(entryId, client) {
 }
 
 // Получить все записи журнала (с пагинацией)
-export function getAllJournalEntries(page = 1, limit = 10, client) {
+export function getAllJournals(page = 1, limit = 10, client) {
     return new Promise((resolve, reject) => {
         const offset = (page - 1) * limit;
         const query = `
@@ -167,7 +168,7 @@ export function getAllJournalEntries(page = 1, limit = 10, client) {
 }
 
 // Получить записи журнала по ID пользователя
-export function getJournalEntriesByUserId(userId, client) {
+export function getJournalbyId(userId, client) {
     return new Promise((resolve, reject) => {
         const query = `
             SELECT 

@@ -16,6 +16,11 @@ app.use("/api/journal", journalRouter);
 app.use('/api/tag', tagRouter);
 
 
+app.get("/ping", function (_, response) {
+  response.statusMessage = "Success Ping";
+  response.status(200).end();
+  
+});
 
 app.get("/about", function (_, response) {
   response.send("<h1>О сайте</h1>");

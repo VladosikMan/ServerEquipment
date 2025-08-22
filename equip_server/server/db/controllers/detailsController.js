@@ -302,3 +302,19 @@ export function searchDetailsByName(searchTerm, client) {
       });
   });
 }
+
+//получить количество деталей в таблице
+
+export function getLenghtDetails(client){
+  return new Promise((resolve, reject) => {
+    const query = `SELECT COUNT(*) from details;`;
+    client
+      .query(query)
+      .then((result) => {
+        resolve(result.rows[0].count);
+      })
+      .catch((err) => {
+        reject(err);
+      });
+  });
+}

@@ -105,3 +105,22 @@ export const getAllDetails = (req, res) => {
     });
   }
 };
+
+
+export const getLenghtDetails = (req, res) =>{
+   try {
+    db.getLenghtDetails()
+      .then((data) => {
+        res.writeHead(200, { "Content-Type": "application/json" });
+        res.write(JSON.stringify(data));
+        res.end();
+      })
+      .catch((err) => {
+        console.log(err);
+      });
+  } catch (error) {
+    res.status(500).json({
+      error: "Server error",
+    });
+  }
+}

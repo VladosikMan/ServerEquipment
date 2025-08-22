@@ -113,6 +113,13 @@ export function getAllDetails() {
   return detailsController.getAllDetails(client);
 }
 
+//функция для получения количества всех записей из таблицы
+export function getLenghtDetails() {
+  return detailsController.getLenghtDetails(client);
+}
+
+
+
 // Для таблицы Journal
 // Добавить запись в журнал
 export function addJournal(journal) {

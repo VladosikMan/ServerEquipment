@@ -4,8 +4,10 @@ export const createDetail = (req, res) => {
   try {
     const newDetail = req.body;
     db.addDetail(newDetail)
-      .then(() => {
-        res.sendStatus(200);
+      .then((data) => {
+       res.writeHead(200, { "Content-Type": "application/json" });
+        res.write(JSON.stringify(data));
+        res.end();
       })
       .catch((err) => {
         console.log(err);
